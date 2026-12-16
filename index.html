@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SmartCity AI · Service Intelligence</title>
+<style>
+:root{--bg:#081322;--side:#0c192b;--card:#102138;--card2:#142840;--line:#263a52;--text:#e9f1fc;--muted:#91a3bb;--aqua:#44e2c6;--blue:#65aaff;--gold:#ffc777;--red:#ff7d8b;--green:#72e6a6;--shadow:0 14px 44px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--aqua)}.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);background:var(--side);padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;gap:11px;align-items:center;margin:2px 0 40px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#29cfc5,#337bdf);color:#051625;font-size:24px;font-weight:900;box-shadow:0 5px 20px #26a8ac44}.brand b{font-size:17px;letter-spacing:-.5px}.brand small{color:var(--muted);display:block;font-size:10px;letter-spacing:1.4px;font-weight:700}.group-label{color:#7085a0;letter-spacing:1.6px;font-size:10px;font-weight:800;margin:8px 14px 10px}.nav{display:grid;gap:6px}.nav button,.nav a{text-decoration:none;display:flex;gap:11px;align-items:center;padding:13px 15px;background:transparent;color:#aabbd0;border:1px solid transparent;border-radius:11px;text-align:left}.nav button.active,.nav a.active{background:#1a364a;color:var(--aqua);border-color:#2b5a65}.nav button:hover,.nav a:hover{background:#192d43}.nav span{font-size:17px}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:20px;line-height:1.65}.status-dot{width:8px;height:8px;background:var(--green);display:inline-block;border-radius:50%;margin-right:7px}.main{min-width:0;padding:30px clamp(18px,3.6vw,54px) 60px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:25px;border-bottom:1px solid var(--line);margin-bottom:28px}.eyebrow{font-size:11px;font-weight:800;color:var(--aqua);letter-spacing:1.6px;text-transform:uppercase}.topbar h1{margin:6px 0 0;letter-spacing:-.8px;font-size:clamp(23px,2.3vw,31px)}.top-right{display:flex;gap:10px;align-items:center}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #2f5264;color:#a5f6dd;border-radius:40px;padding:8px 12px;font-size:11px;font-weight:700}.btn{border:1px solid #2d4863;background:#192c42;color:var(--text);border-radius:10px;padding:11px 14px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center}.btn.primary{border-color:transparent;background:linear-gradient(110deg,var(--aqua),#49b7db);color:#062234}.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:#ffabb0}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:0 0 18px}.heading h2{font-size:20px;letter-spacing:-.5px;margin:0 0 7px}.heading p,.sub{color:var(--muted);margin:0;line-height:1.65}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.metric{border:1px solid var(--line);padding:20px;border-radius:16px;background:linear-gradient(145deg,#14283e,#0d1d30);box-shadow:var(--shadow)}.metric .metric-label{color:#a1b1c7;font-size:12px}.metric .metric-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:12px 0 10px}.metric .hint{font-size:11px;color:#7e9bb6}.metric .metric-icon{font-size:18px;float:right}.panels{display:grid;grid-template-columns:1.6fr 1fr;gap:17px;margin-top:18px}.panel{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);box-shadow:var(--shadow)}.panel h3{margin:0 0 16px;font-size:15px;letter-spacing:-.2px}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{background:#192f47;border:1px solid #24425b;padding:13px 7px;text-align:center;border-radius:10px}.step strong{display:block;font-size:23px}.step span{font-size:10px;color:#9badc1}.barrow{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:12px;margin:14px 0;font-size:12px;color:#b5c5d8}.track{height:8px;background:#263a4e;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#2abcb8,#6fb6ff)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:730px}.table th{font-size:10px;color:#8297b0;letter-spacing:1.3px;text-transform:uppercase;font-weight:800;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}.table td{padding:16px 12px;border-bottom:1px solid #22364d;font-size:12px}.table tr:last-child td{border-bottom:0}.table tr:hover td{background:#1a2d41}.ttitle{font-weight:750;font-size:13px}.tsmall{font-size:11px;color:#8fa8c1;margin-top:5px}.tag{display:inline-flex;white-space:nowrap;align-items:center;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;background:#244059;color:#a8c8eb}.tag.High{background:#5e2736;color:#ffacb6}.tag.Medium{background:#59442b;color:#ffcf84}.tag.Low{background:#264a43;color:#96ead0}.tag.Resolved{background:#214b3d;color:#94efba}.tag.New{background:#254367;color:#a6cbff}.tag.Assigned{background:#4b3b5e;color:#d4b7ff}.tag.Inprogress{background:#3e4968;color:#b2d4ff}.tag.Awaitingverification{background:#584b26;color:#f5db82}.section{margin-bottom:25px}.toolrow{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{padding:8px 11px;border:1px solid var(--line);color:#9eb6cc;background:#10253a;border-radius:9px;font-size:12px}.filters button.sel{background:#20515a;color:#a7fff0;border-color:#35a1a0}.empty{padding:40px 15px;text-align:center;color:var(--muted)}.cols{display:grid;grid-template-columns:1.3fr .9fr;gap:22px}.field{display:grid;gap:7px;margin:0 0 18px}.field label{font-weight:700;font-size:12px;color:#c4d4e4}.field input,.field select,.field textarea{width:100%;border:1px solid #32516a;background:#0b1c2e;color:white;border-radius:9px;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--aqua)}.field textarea{resize:vertical;min-height:105px}.note{padding:14px 16px;background:#152f40;border-left:3px solid var(--aqua);border-radius:7px;color:#bdd5e6;font-size:12px;line-height:1.65}.note.warning{background:#3b2e27;border-color:#ffbd63}.card-list{display:grid;gap:10px}.how{display:flex;gap:14px;padding:15px;border:1px solid #263b51;background:#14273b;border-radius:12px}.how .n{height:30px;min-width:30px;background:#245568;border-radius:9px;display:grid;place-items:center;color:#87f4db;font-weight:800}.how strong{display:block;margin:0 0 6px}.how p{margin:0;color:var(--muted);line-height:1.55;font-size:12px}.sensor{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px;background:#14283d;border:1px solid #2b435b;border-radius:12px;margin:12px 0}.sensor b{display:block;margin:0 0 6px}.sensor p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.sensor-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#244257;font-size:21px}.sensor-info{flex:1}.split-title{margin:26px 0 14px;color:#d7e8fa}.modal-bg{position:fixed;inset:0;z-index:10;background:#000a;display:grid;place-items:center;padding:18px;overflow-y:auto}.modal{width:min(660px,100%);max-height:calc(100vh - 38px);overflow:auto;border:1px solid #426077;border-radius:19px;background:#10233a;box-shadow:0 24px 100px #0008;padding:26px}.modal h2{margin:7px 0 4px}.modal p{line-height:1.6}.modaltop{display:flex;justify-content:space-between;gap:12px}.close{background:transparent;color:#b8ccdc;border:1px solid #32516a;border-radius:10px;padding:6px 11px;height:34px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.detailbox{background:#162d43;border:1px solid #2d4359;border-radius:10px;padding:13px}.detailbox span{display:block;color:#8aa5bd;font-size:11px;margin-bottom:6px}.detailbox strong{font-size:13px;overflow-wrap:anywhere}.line{height:1px;background:#2a4159;margin:20px 0}.actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.actions .field{margin:0;flex:1;min-width:180px}.photo{max-width:100%;max-height:210px;border-radius:10px;margin:12px 0}.timeline{display:grid;gap:12px}.hist{padding-left:16px;border-left:2px solid #3b6b7e;color:#aec4da;font-size:12px}.hist b{color:white;display:block}.hist span{font-size:10px;color:#7e98b1}.toast{position:fixed;right:22px;bottom:22px;max-width:400px;z-index:15;background:#153a42;border:1px solid #3aa7a1;color:#d0fff3;border-radius:12px;padding:15px 19px;box-shadow:var(--shadow);display:none}.money{font-size:30px;font-weight:800;letter-spacing:-1px;margin:10px 0}.tiny{font-size:11px;color:var(--muted);line-height:1.55}.hero{background:linear-gradient(110deg,#183d4a,#182c46);border:1px solid #2d6970;padding:26px;border-radius:17px;margin-bottom:21px}.hero h2{font-size:24px;margin:5px 0 11px;letter-spacing:-.7px}.hero p{max-width:750px;color:#bdd3e2;line-height:1.7}.foot{font-size:11px;color:#7893aa;margin-top:30px;line-height:1.8}input[type=range]{accent-color:#45ddc5;width:100%}.range-row{display:flex;justify-content:space-between;font-size:12px;margin:14px 0 6px}.snapshot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.snapshot div{background:#112b3e;border:1px solid #28536b;border-radius:10px;padding:13px}.snapshot strong{font-size:22px;display:block;margin-top:9px}.snapshot span{font-size:11px;color:#a5bed2}button:focus-visible{outline:2px solid #54ffe0;outline-offset:2px}@media(max-width:1050px){.grid4{grid-template-columns:repeat(2,1fr)}.panels,.cols{grid-template-columns:1fr}}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:15px 18px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 0 13px}.group-label,.side-bottom{display:none}.nav{display:flex;gap:7px;overflow:auto}.nav button{padding:10px;white-space:nowrap;font-size:11px}.nav span{font-size:14px}.main{padding:20px 14px 35px}.topbar{align-items:flex-start}.topbar h1{font-size:24px}.top-right{align-items:flex-end;flex-direction:column}.pill{padding:5px 8px}.metric{padding:15px}.metric .metric-value{font-size:25px}.pipeline{grid-template-columns:repeat(3,1fr)}.heading{flex-wrap:wrap}.panel{padding:16px}.modal{padding:19px}.detail-grid{grid-template-columns:1fr 1fr;gap:8px}.snapshot{grid-template-columns:1fr}.sensor{flex-wrap:wrap}}
+
+/* SMARTCITY_BLOEM_MAP_V1: live simulated incident map, tile-free JS, optional OSM basemap */
+.bloem-map-shell{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.bloem-map-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px;overflow:hidden}
+.bloem-map-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 8px 14px}
+.bloem-map-bar h3{margin:0;font-size:16px}.bloem-map-bar p{color:var(--muted);font-size:11px;margin:4px 0 0}
+.bloem-map-viewport{position:relative;height:510px;min-height:320px;overflow:hidden;border-radius:13px;isolation:isolate;background:linear-gradient(144deg,#183f52,#0a263a)}
+.bloem-map-viewport::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,transparent 45%,#6eb6b81c 48%,transparent 51%),repeating-linear-gradient(0deg,transparent 0px,transparent 52px,#9fd5da14 53px,#9fd5da14 54px),repeating-linear-gradient(90deg,transparent 0px,transparent 52px,#9fd5da14 53px,#9fd5da14 54px)}
+.bloem-map-tiles,.bloem-map-markers,.bloem-map-neighborhoods{position:absolute;inset:0}.bloem-map-neighborhoods{display:none;pointer-events:none;z-index:1}.bloem-map-viewport.basemap-unavailable .bloem-map-neighborhoods{display:block}.bloem-neighborhood{position:absolute;transform:translate(-50%,0);color:#ddf6ffcf;background:#102c4188;padding:4px 7px;border-radius:5px;font-size:12px;font-weight:700;white-space:nowrap}.bloem-map-tiles{pointer-events:none}.bloem-map-tiles img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none}.bloem-map-markers{pointer-events:none}
+.bloem-map-offline{position:absolute;top:18px;left:18px;right:72px;z-index:2;display:none;max-width:350px;padding:10px 12px;border:1px solid #75becc55;background:#081522dc;color:#deebf6;border-radius:10px;font-size:12px}
+.bloem-map-viewport.basemap-unavailable .bloem-map-offline{display:block}
+.bloem-map-watermark{position:absolute;bottom:38%;left:12%;color:#bbecf130;font-size:clamp(22px,4vw,56px);letter-spacing:.09em;font-weight:900;pointer-events:none;text-shadow:0 2px 25px #061c28}
+.bloem-map-controls{position:absolute;top:12px;right:12px;z-index:4;display:grid;gap:6px}.bloem-map-controls button{width:36px;height:36px;border-radius:9px;border:1px solid #8fa9bb55;background:#0a192be8;color:#e8f7ff;font-size:22px;font-weight:700}
+.bloem-map-attribution{position:absolute;bottom:0;right:0;z-index:4;background:#061a26d9;color:#cfe3ef;font-size:10px;padding:5px 9px;border-radius:9px 0 0 0}.bloem-map-attribution a{color:#bcf3eb}
+.bloem-map-legend{position:absolute;bottom:32px;left:12px;background:#06182bdc;color:#e2f0fa;padding:9px 11px;border-radius:9px;border:1px solid #9cacc333;z-index:3;font-size:11px}
+.bloem-map-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}.bloem-map-legend .dot:first-child{margin-left:0}
+.bloem-pin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 6px;border-radius:19px 19px 19px 4px;rotate:-45deg;background:#ff7d8b;border:3px solid #fff;box-shadow:0 4px 16px #000a;cursor:pointer;color:#071220;font-weight:900;z-index:2}
+.bloem-pin>*{rotate:45deg;display:block}.bloem-pin[data-category="Water"]{background:#65aaff}.bloem-pin[data-category="Electricity"]{background:#ffc777}.bloem-pin[data-category="Stormwater"]{background:#ff7d8b}.bloem-pin[data-category="General"]{background:#72e6a6}
+.bloem-pin.is-new{animation:bloemPulse 1.2s ease-out infinite}@keyframes bloemPulse{0%,100%{box-shadow:0 0 0 0 #ffedaa88,0 4px 16px #0009}65%{box-shadow:0 0 0 13px #ffedaa00,0 4px 16px #0009}}
+.bloem-pin:hover,.bloem-pin:focus{z-index:5;filter:brightness(1.2);outline:2px solid #fff}
+.bloem-map-side{display:grid;gap:14px}.bloem-map-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bloem-map-stat{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:13px}.bloem-map-stat strong{font-size:25px;display:block}.bloem-map-stat span{color:var(--muted);font-size:11px}
+.bloem-feed{max-height:530px;overflow:auto;padding:4px}.bloem-feed-entry{padding:13px 10px;border-bottom:1px solid var(--line)}.bloem-feed-entry:last-child{border-bottom:0}.bloem-feed-entry strong{display:block;font-size:13px;line-height:1.3}.bloem-feed-entry .smallline{color:var(--muted);font-size:11px;margin:5px 0 9px;line-height:1.45}.bloem-feed-entry button{font-size:11px}
+.bloem-sim-label{background:#2a425b;color:#d9eeff;border:1px solid #46698f;border-radius:7px;display:inline-block;padding:3px 7px;font-size:10px;letter-spacing:.5px;font-weight:800;margin-bottom:7px}
+.bloem-map-summary{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:1100px){.bloem-map-shell{grid-template-columns:minmax(0,1fr)}.bloem-map-side{grid-template-columns:1fr 1fr}.bloem-feed{max-height:320px}}
+@media(max-width:720px){.bloem-map-side{grid-template-columns:1fr}.bloem-map-viewport{height:390px}.bloem-map-bar{gap:5px}}
+
+
+
+/* SMARTCITY_CITIZEN_GPS_V2 — user's phone GPS only, no map-based location selection. */
+.citizen-gps-panel{padding:17px;border:1px solid #34736c;border-radius:12px;background:#112f39;margin:5px 0 18px}
+.citizen-gps-panel h4{margin:0 0 7px;font-size:15px}
+.citizen-gps-panel .actions{align-items:center;margin:11px 0}
+.citizen-gps-state{font-size:12px;color:#d5ecf5;line-height:1.6;margin:9px 0}
+.citizen-gps-coords{background:#0b1f2a;border:1px solid #376877;padding:10px 12px;border-radius:8px;color:#b9f6e9;font-size:12px;font-weight:650;margin:8px 0}
+.citizen-gps-panel .tiny{margin:9px 0 0}
+
+</style>
+<!-- SMARTCITY_SPLIT_PORTALS_V1 -->
+</head><body>
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">S</div><div><b>SmartCity <span style="color:var(--aqua)">AI</span></b><small>SERVICE INTELLIGENCE</small></div></div><div class="group-label">WORKSPACE</div>
+<nav id="nav" class="nav">
+<button class="active" data-view="overview"><span>◫</span> Overview</button><button data-view="requests"><span>▤</span> Work Orders</button><a class="nav-link" href="/citizen" onclick="if(offline){event.preventDefault();view('citizen')}"><span>◉</span> Citizen Portal ↗</a><button data-view="iot"><span>⌁</span> IoT Lab</button><button data-view="map"><span>⌖</span> Live Bloem Map</button><button data-view="business"><span>◈</span> Business Case</button>
+</nav><div class="side-bottom"><span class="status-dot"></span><span id="mode">Checking connection...</span><div style="margin-top:9px">MVP v0.1 · Hackathon demo<br>Fictional sample reports only</div></div></aside>
+<div class="main"><header class="topbar"><div><div class="eyebrow">Municipal Operations / Free State</div><h1 id="pageTitle">Command Centre</h1></div><div class="top-right"><div class="pill"><span class="status-dot"></span>DEMO ENVIRONMENT</div><a class="btn small primary" href="/citizen" onclick="if(offline){event.preventDefault();view('citizen')}">＋ Citizen Report ↗</a></div></header><main id="content"></main><footer class="foot">SmartCity AI · Demonstration only. The ultrasonic measurements are real in a tabletop model; municipal faults and locations are simulated. Triage uses explainable keyword rules, not trained AI. No authentication or production data-security controls; do not enter personal or sensitive information.</footer></div>
+</div><div id="modalRoot"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const statusNames=['New','Assigned','In progress','Awaiting verification','Resolved'];
+const sensorMeta={drain_risk:['Possible stormwater overflow','Drain-level sensor flagged an elevated level; inspect drainage before flooding.','Fort Road underpass','🌧'],streetlight_fault:['Streetlight electrical fault','Electrical monitoring node reports a simulated streetlight fault.','Universitas','💡'],water_leak:['Possible water pipe leak','Water sensor reports an abnormal leak indicator.','Bloemfontein CBD','💧']};
+const words={Electricity:['streetlight','street light','electric','power','transformer','cable','outage','substation','light pole'],Stormwater:['drain','flood','stormwater','blocked gutter','underpass','overflow'],Water:['water leak','pipe','tap','burst','water supply','sewage'],Roads:['pothole','road','traffic sign','traffic light','pavement'],Waste:['dump','rubbish','waste','bin','litter']};
+const important=['live wire','exposed cable','sparking','shock','flood','blocked underpass','burst main','danger','emergency'];
+let offline=location.protocol==='file:', data=[], currentView='overview', filter='All', activeTicket=null, history=[], prices={orgs:10,rate:1500};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const formatDate=s=>s?new Date(s).toLocaleString('en-ZA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const duration=s=>{let sec=Math.round(Number(s||0));return `${Math.floor(sec/3600)}h ${Math.floor(sec%3600/60)}m ${sec%60}s`};
+const tag=(s,cls=s)=>`<span class="tag ${esc(cls).replaceAll(' ','')}">${esc(s)}</span>`;
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>$('toast').style.display='none',3700)}
+function triage(t,desc,loc,existing){let text=(t+' '+desc).toLowerCase(),score={};Object.entries(words).forEach(([k,ls])=>score[k]=ls.filter(w=>text.includes(w)).length);let cat=Object.keys(score).sort((a,b)=>score[b]-score[a])[0];if(!score[cat])cat='General';let p=important.some(w=>text.includes(w))?'High':cat==='General'?'Low':'Medium';let dupe=existing.find(r=>r.status!=='Resolved'&&r.category===cat&&r.location.trim().toLowerCase()===loc.trim().toLowerCase());return {category:cat,priority:p,reason:`Rule-based triage: ${cat} keywords; ${p.toLowerCase()} urgency.`+(dupe?' Possible same-location existing ticket; supervisor review required.':''),duplicate_of:dupe?.id||null}}
+function localGet(){try{return JSON.parse(localStorage.getItem('smartcity-demo-v1')||'[]')}catch{return []}}
+function localSet(d){localStorage.setItem('smartcity-demo-v1',JSON.stringify(d))}
+function makeLocal(title,description,location,source='Citizen',before_photo=null,sensor_details=null){let d=localGet(),t=triage(title,description,location,d),id='SC-'+Math.random().toString(36).slice(2,9).toUpperCase();let r={id,title,description,location,...t,source,status:'New',assigned_to:null,created_at:new Date().toISOString(),started_at:null,accumulated_seconds:0,completed_at:null,verified_at:null,verification_note:null,before_photo,after_photo:null,sensor_details,history:[{action:'Created',actor:source,created_at:new Date().toISOString(),details:t.reason}]};d.unshift(r);localSet(d);return r}
+async function req(url,options={}){let response=await fetch(url,{headers:{'Content-Type':'application/json'},...options});let payload=await response.json().catch(()=>({}));if(!response.ok)throw Error(payload.detail||'Request failed');return payload}
+async function refresh(){data=offline?localGet():await req('/api/reports');render()}
+function localAction(id,action,payload){let d=localGet(),r=d.find(x=>x.id===id);if(!r)throw Error('Ticket not found');if(action==='assign'){if(r.status!=='New')throw Error('Can only assign new tickets');r.assigned_to=payload.technician;r.status='Assigned'}else if(action==='start'){if(r.status!=='Assigned')throw Error('Assign ticket first');r.started_at=new Date().toISOString();r.status='In progress'}else if(action==='complete'){if(r.status!=='In progress')throw Error('Job not started');r.accumulated_seconds+=Math.max(0,Math.round((Date.now()-new Date(r.started_at).getTime())/1000));r.started_at=null;r.status='Awaiting verification';r.completed_at=new Date().toISOString();r.verification_note=payload.note;r.after_photo=payload.after_photo||null}else if(action==='verify'){if(r.status!=='Awaiting verification')throw Error('Job not completed');r.status='Resolved';r.verified_at=new Date().toISOString();r.verification_note=payload.note}r.history.push({action:action==='assign'?'Assigned':action==='start'?'Started':action==='complete'?'Completed':'Verified',actor:action==='assign'?'Dispatcher':action==='verify'?'Supervisor':r.assigned_to,created_at:new Date().toISOString(),details:payload?.technician||payload?.note||''});localSet(d);return r}
+async function action(id,a,p={}){try{if(offline)localAction(id,a,p);else await req(`/api/reports/${encodeURIComponent(id)}/${a}`,{method:'POST',body:JSON.stringify(p)});await refresh();await detail(id);toast('Work order updated successfully.')}catch(e){toast('Error: '+e.message)}}
+
+async function submitReport(ev){
+  ev.preventDefault();
+  const f=ev.target;
+  const title=f.elements.namedItem('title').value.trim(),description=f.elements.namedItem('description').value.trim();
+  const pin=citizenPin&&citizenPin.source==='gps'?{...citizenPin}:null;
+  const landmark=f.elements.namedItem('location').value.trim();
+  const location=landmark||(pin?`GPS location: ${pin.lat.toFixed(6)}, ${pin.lng.toFixed(6)}`:'');
+  if(!title||!description||!location)return toast('Please describe the problem and share GPS or enter a street/landmark.');
+  const payload={title,description,location};
+  if(pin){payload.latitude=pin.lat;payload.longitude=pin.lng;if(pin.accuracy!==null)payload.accuracy_m=pin.accuracy;}
+  try{
+    payload.before_photo=await getPhoto(f.elements.namedItem('photo').files[0]);
+    const r=offline?makeLocal(title,description,location,'Citizen',payload.before_photo,
+      pin?{gps:{lat:pin.lat,lng:pin.lng,accuracy_m:pin.accuracy,source:'citizen_consent',submitted_at:new Date().toISOString()}}:null):
+      await req('/api/reports',{method:'POST',body:JSON.stringify(payload)});
+    stopCitizenGPS(true);citizenPin=null;
+    currentView='requests';await refresh();view('requests');toast(`Report ${r.id} created${pin?' with consented GPS location':''}.`);await detail(r.id);
+  }catch(e){toast('Could not create report: '+e.message);}
+}
+
+function view(v){if(currentView==='citizen'&&v!=='citizen'){stopCitizenGPS(true);citizenPin=null;}currentView=v;filter='All';document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('pageTitle').textContent=({overview:'Command Centre',requests:'Work Order Management',citizen:'Citizen Reporting',iot:'Live IoT + Simulations',map:'Live Bloemfontein Map',business:'Business Model'})[v];render();window.scrollTo(0,0)}
+const metric=(label,val,icon,hint)=>`<div class="metric"><div class="metric-label">${label}<span class="metric-icon">${icon}</span></div><div class="metric-value">${val}</div><div class="hint">${hint}</div></div>`;
+function dashboard(){let total=data.length,res=data.filter(r=>r.status==='Resolved').length,high=data.filter(r=>r.priority==='High'&&r.status!=='Resolved').length,seconds=data.reduce((s,r)=>s+Number(r.accumulated_seconds||0),0);let counts=statusNames.map(s=>data.filter(r=>r.status===s).length);let cats=['Electricity','Stormwater','Water','Roads','Waste','General'];return `<section class="hero"><div class="eyebrow">OUR HACKATHON PROOF OF CONCEPT</div><h2>From a reported problem to a verified repair.</h2><p>Connect community complaints, explainable fault triage, work allocation, recorded technician hours and supervisor verification in one operational workflow.</p><a class="btn primary" href="/citizen" onclick="if(offline){event.preventDefault();view('citizen')}">＋ Submit a Citizen Report ↗</a> <button class="btn" onclick="view('iot')">⌁ Trigger Simulated Sensor</button> <button class="btn" onclick="view('map')">⌖ Live Bloem Map</button></section>
+${waterPanel()}<section class="grid4">${metric('Total issues',total,'◈','Citizen, remote and threshold tickets')}${metric('Active work orders',total-res,'▤','Tickets not yet resolved')}${metric('High-priority open',high,'⚠','Urgency is only a rules suggestion')}${metric('Recorded job time',duration(seconds),'◷','Completed job sessions only')}</section>
+<div class="panels"><div class="panel"><h3>Service-delivery pipeline</h3><div class="pipeline">${statusNames.map((s,i)=>`<div class="step"><strong>${counts[i]}</strong><span>${esc(s)}</span></div>`).join('')}</div><p class="tiny" style="margin-top:18px">A repair is counted as resolved only after supervisor verification.</p><h3 style="margin-top:29px">Latest work orders</h3>${table(data.slice(0,5),true)}</div><div class="panel"><h3>Issues by category</h3>${cats.map(c=>{let n=data.filter(r=>r.category===c).length;return `<div class="barrow"><span>${c}</span><div class="track"><div class="fill" style="width:${total?Math.round(n/total*100):0}%"></div></div><strong>${n}</strong></div>`}).join('')}<div class="note" style="margin-top:25px">AI readiness: we currently use a transparent keyword-based classifier. A trained image or language model would be an optional later integration, not an MVP claim.</div></div></div><div style="margin-top:18px" class="toolrow"><button class="btn" onclick="demoSeed()">＋ Load fictional sample cases</button><button class="btn" onclick="exportCsv()">↓ Export job records</button><button class="btn danger" onclick="demoReset()">Reset demo data</button></div>`}
+function table(rows,compact=false){if(!rows.length)return `<div class="empty">No work orders yet. Add a citizen report, trigger an IoT event or load sample data.</div>`;return `<div class="table-wrap"><table class="table"><thead><tr><th>Ticket</th><th>Location / Category</th><th>Priority</th><th>Status</th>${compact?'':'<th>Assigned to</th>'}<th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td><div class="ttitle">${esc(r.title)}</div><div class="tsmall">${esc(r.id)} · ${formatDate(r.created_at)}</div></td><td>${esc(r.location)}<div class="tsmall">${esc(r.category)} · ${esc(r.source)}</div></td><td>${tag(r.priority)}</td><td>${tag(r.status)}</td>${compact?'':`<td>${esc(r.assigned_to||'Unassigned')}</td>`}<td><button class="btn small" onclick="detail('${esc(r.id)}')">Open →</button></td></tr>`).join('')}</tbody></table></div>`}
+function orders(){let rows=data.filter(r=>filter==='All'||(filter==='Open'?r.status!=='Resolved':r.status===filter));return `<div class="heading"><div><h2>Manage community reports and repairs</h2><p>Assign workers, track job time, submit completion evidence and verify the outcome.</p></div><button class="btn" onclick="exportCsv()">↓ Export CSV</button></div><div class="toolrow"><div class="filters">${['All','Open','New','Assigned','In progress','Awaiting verification','Resolved'].map(x=>`<button class="${filter===x?'sel':''}" onclick="filter='${x}';render()">${x}</button>`).join('')}</div><button class="btn small" onclick="demoSeed()">Load samples</button></div><div class="panel" style="padding:7px">${table(rows)}</div>`}
+function citizen(){return `<div class="cols"><div class="panel"><h3>Report an infrastructure problem</h3><p class="sub" style="margin-bottom:20px">Submit a demonstration complaint. Reports immediately enter the work-order pipeline.</p><form id="reportForm"><div class="field"><label for="title">Problem title *</label><input name="title" id="title" maxlength="150" required placeholder="e.g. Broken streetlight near school"></div><div class="field"><label for="description">What happened? *</label><textarea id="description" name="description" maxlength="1500" required placeholder="Describe the issue and any immediate safety risks"></textarea></div><div class="field"><label for="location">Location or landmark (optional when using GPS)</label><input id="location" name="location" maxlength="200" placeholder="Optional if GPS is shared; otherwise enter a street or landmark"></div>
+<div class="citizen-gps-panel"><h4>📍 Share your current GPS location</h4>
+<p class="tiny">When you open this form, SmartCity AI asks your phone for permission to access its location. Share only if you are standing at the reported fault. Your location stays on this device until you submit the report.</p>
+<div class="actions"><button type="button" class="btn small primary" onclick="startCitizenGPS()">◎ Request / retry live GPS</button><button type="button" class="btn small" onclick="clearCitizenPin()">Don't share my GPS</button></div>
+<p class="citizen-gps-state" id="citizenGpsState" aria-live="polite">Checking GPS availability…</p>
+<div id="citizenGpsCoords" class="citizen-gps-coords" hidden>No GPS position yet</div>
+<p class="tiny">If you decline GPS access, enter a street or landmark above instead. No manual map pin is used. Your device location is saved only with the submitted incident, not tracked afterwards.</p></div>
+<div class="field"><label for="photo">Photo (optional)</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="tiny">Compressed locally before saving. Don't upload personal photographs.</span></div><button class="btn primary" type="submit">Submit report and triage →</button></form></div><div><div class="panel"><h3>How reports are handled</h3><div class="card-list">${[['1','Report captured','Citizen provides location and a description.'],['2','Suggested classification','Rules identify likely service category and urgency.'],['3','Supervisor assigns','A human selects the maintenance worker.'],['4','Service verified','Completion notes and optional photo support verification.']].map(s=>`<div class="how"><div class="n">${s[0]}</div><div><strong>${s[1]}</strong><p>${s[2]}</p></div></div>`).join('')}</div></div><div class="note warning" style="margin-top:17px">MVP notice: this is an unofficial demonstration, not a municipality complaints service. No real technicians are dispatched.</div></div></div>`}
+function waterPanel(){return `<section class="panel" style="margin-bottom:18px;border-color:#246a70"><div class="toolrow"><div><div class="eyebrow">ESP32 #1 · REAL ULTRASONIC READING IN A MODEL</div><h3 style="margin-top:8px">Live stormwater level demonstration</h3></div><span class="pill" id="waterConnection">Waiting for sensor</span></div><div class="grid4"><div class="metric"><div class="metric-label">Model fill level</div><div class="metric-value" id="waterFill">—</div><div class="hint">Percent of model height</div></div><div class="metric"><div class="metric-label">Distance to water</div><div class="metric-value" id="waterDistance">—</div><div class="hint">Centimetres</div></div><div class="metric"><div class="metric-label">Configured height</div><div class="metric-value" id="waterDepth">—</div><div class="hint">Centimetres</div></div><div class="metric"><div class="metric-label">Condition</div><div class="metric-value" style="font-size:21px" id="waterStatus">—</div><div class="hint" id="waterDevice">No readings yet</div></div></div><p class="tiny" id="waterStamp" style="margin:12px 0 0">Sensor records physical distance inside a demonstration container. It does not monitor a real municipal drain.</p><div class="note" style="margin-top:15px">At or above 70% model level the system creates a stormwater work order once. Lower level below 60% to rearm the alert.</div><h3 style="margin-top:24px">Recent model readings</h3><div class="table-wrap"><table class="table" style="min-width:500px"><thead><tr><th>Time</th><th>Distance</th><th>Fill</th><th>Status</th></tr></thead><tbody id="waterRows"><tr><td colspan="4">No measurements yet.</td></tr></tbody></table></div></section>`}
+async function pollWater(){if(offline)return;try{let latest=await req('/api/water-level/latest');if(!$('waterConnection'))return;if(!latest){$('waterConnection').textContent='No readings yet';return;}let age=(Date.now()-Date.parse(latest.measured_at))/1000;$('waterConnection').textContent=age>15?'Sensor not reporting':'Live sensor';$('waterFill').textContent=Number(latest.level_pct).toFixed(1)+'%';$('waterDistance').textContent=Number(latest.distance_cm).toFixed(1);$('waterDepth').textContent=Number(latest.depth_cm).toFixed(0);$('waterStatus').textContent=latest.status.replaceAll('_',' ');$('waterDevice').textContent=latest.device_id+' · Model only';$('waterStamp').textContent='Latest sample: '+new Date(latest.measured_at).toLocaleTimeString()+'. Real distance reading; drainage conditions are simulated.';let rows=await req('/api/water-level/recent?limit=12');if($('waterRows'))$('waterRows').innerHTML=rows.map(r=>`<tr><td>${esc(new Date(r.measured_at).toLocaleTimeString())}</td><td>${Number(r.distance_cm).toFixed(1)} cm</td><td>${Number(r.level_pct).toFixed(1)}%</td><td>${esc(r.status)}</td></tr>`).join('')}catch(e){if($('waterConnection'))$('waterConnection').textContent='Backend unavailable'}}
+setInterval(pollWater,3000);
+function iot(){return `${waterPanel()}<div class="heading"><div><h2>Real model measurements + simulated municipal reports</h2><p>Ultrasonic water distance is measured physically; the municipal flooding scenario and remote reports are simulations.</p></div></div><div class="cols"><div class="panel"><h3>ESP32 #2: Remote or Serial Monitor simulator</h3>${Object.entries(sensorMeta).map(([key,s])=>`<div class="sensor"><div class="sensor-icon">${s[3]}</div><div class="sensor-info"><b>${s[0]}</b><p>Fictional demo asset · SIMULATED event</p></div><button class="btn small primary" onclick="sensor('${key}')">Trigger</button></div>`).join('')}<p class="tiny">Buttons create the same type of labelled reports as ESP32 #2.</p></div><div class="panel"><h3>Hardware data path</h3><div class="card-list">${[['ESP32 #1','HC-SR04 sends a real ultrasonic measurement from a model water container.'],['ESP32 #2','An IR button or Serial Monitor triggers fictional streetlight, water and drainage reports.'],['Raspberry Pi 3','Hosts the FastAPI application and SQLite database on the local Wi-Fi network.'],['SmartCity AI','Creates a maintenance job, assigns a worker and stores supervisor verification.']].map((a,i)=>`<div class="how"><div class="n">${i+1}</div><div><strong>${a[0]}</strong><p>${a[1]}</p></div></div>`).join('')}</div></div></div>`}
+function business(){let rev=prices.orgs*prices.rate;return `<div class="heading"><div><h2>Who benefits, and why would they pay?</h2><p>Our first customer hypothesis is maintenance contractors, campuses and property managers; municipal adoption is a longer-term option.</p></div></div><div class="cols"><div class="panel"><h3>Business model simulator · hypothetical</h3><div class="range-row"><strong>Paying organisations</strong><strong id="orgcount">${prices.orgs}</strong></div><input type="range" min="1" max="50" value="${prices.orgs}" oninput="prices.orgs=+this.value;updateMoney()"><div class="range-row"><strong>Monthly fee per organisation</strong><strong id="ratecount">R${prices.rate.toLocaleString()}</strong></div><input type="range" min="500" max="5000" step="250" value="${prices.rate}" oninput="prices.rate=+this.value;updateMoney()"><div class="snapshot"><div><span>Monthly revenue</span><strong id="monthly">R${rev.toLocaleString()}</strong></div><div><span>Annual revenue</span><strong id="annual">R${(rev*12).toLocaleString()}</strong></div><div><span>Verified repairs</span><strong>${data.filter(r=>r.status==='Resolved').length}</strong></div></div><div class="note warning">Revenue is an illustrative assumption, not market-validated pricing, profit or a forecast. Hosting, device installation, sales and support costs are excluded.</div></div><div class="panel"><h3>Customer value hypotheses to test</h3><div class="card-list">${[['Faster dispatch','Measure time from report to assignment.'],['Better job records','Link labour time, repair evidence and location.'],['Fewer duplicate visits','Flag potential duplicate reports for human review.'],['Operational transparency','Export records and track verified completions.']].map((s,i)=>`<div class="how"><div class="n">${i+1}</div><div><strong>${s[0]}</strong><p>${s[1]}</p></div></div>`).join('')}</div></div></div>`}
+function updateMoney(){$('orgcount').textContent=prices.orgs;$('ratecount').textContent='R'+prices.rate.toLocaleString();$('monthly').textContent='R'+(prices.orgs*prices.rate).toLocaleString();$('annual').textContent='R'+(prices.orgs*prices.rate*12).toLocaleString()}
+function render(){if(!$('content'))return;switch(currentView){case 'overview':$('content').innerHTML=dashboard();break;case 'requests':$('content').innerHTML=orders();break;case 'citizen':$('content').innerHTML=citizen();$('reportForm').addEventListener('submit',submitReport);mountCitizenGPS();break;case 'iot':$('content').innerHTML=iot();break;case 'map':$('content').innerHTML=mapView();mountBloemMap();break;case 'business':$('content').innerHTML=business();break}}
+async function getPhoto(file){if(!file)return null;if(file.size>5_000_000)throw Error('Choose an image under 5MB');return await new Promise((resolve,reject)=>{let img=new Image(),reader=new FileReader();reader.onload=()=>{img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,850/img.width);canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.62))};img.onerror=()=>reject(Error('Invalid image'));img.src=reader.result};reader.onerror=()=>reject(Error('Cannot read photo'));reader.readAsDataURL(file)})}
+async function sensor(type){try{let meta=sensorMeta[type],r=offline?makeLocal(meta[0],meta[1],meta[2],'SIMULATED ESP32 remote',null,{type,location:meta[2],value:1,device_id:'ESP32-DEMO',simulated:true}):await req('/api/sensor',{method:'POST',body:JSON.stringify({type,location:meta[2],value:1,device_id:'ESP32-DEMO',simulated:true})});await refresh();view('requests');toast(`Simulated IoT alert opened ticket ${r.id}`);await detail(r.id)}catch(e){toast('Sensor failed: '+e.message)}}
+async function demoSeed(){try{if(offline){if(!data.length){makeLocal('Pothole near main road','Large pothole causing vehicles to swerve','Bloemfontein CBD');makeLocal('Streetlight out','Streetlight has been off for several nights','Universitas');makeLocal('Blocked stormwater drain','Drain blocked and water is rising near the road','Fort Road underpass')}else return toast('Sample tickets only load when there are no records. Reset first.')}else{let x=await req('/api/demo/seed',{method:'POST'});toast(x.message)}await refresh()}catch(e){toast(e.message)}}
+async function demoReset(){if(!confirm('Delete all fictional demo tickets and recorded work time? This cannot be undone.'))return;try{if(offline)localStorage.removeItem('smartcity-demo-v1');else await req('/api/demo/reset',{method:'POST'});await refresh();$('modalRoot').innerHTML='';toast('Demo data cleared.')}catch(e){toast(e.message)}}
+function exportCsv(){if(!offline){location.href='/api/export.csv';return}let fields=['id','title','location','category','priority','source','status','assigned_to','created_at','accumulated_seconds','completed_at','verified_at'];let rows=[fields.join(','),...data.map(r=>fields.map(f=>'"'+String(r[f]??'').replaceAll('"','""')+'"').join(','))];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download='smartcity_jobs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+let jobTimer = null;
+async function detail(id){let r=data.find(x=>x.id===id);if(!r)return;clearInterval(jobTimer);activeTicket=id;try{history=offline?r.history:await req(`/api/reports/${encodeURIComponent(id)}/history`)}catch{history=[]}let sec=r.accumulated_seconds+(r.started_at?Math.max(0,Math.floor((Date.now()-new Date(r.started_at).getTime())/1000)):0);
+let control=r.status==='New'?`<div class="actions"><div class="field"><label>Assign technician</label><select id="tech"><option value="Technician A">Technician A (demo)</option><option value="Technician B">Technician B (demo)</option><option value="Electrical Team">Electrical Team (demo)</option></select></div><button class="btn primary" onclick="action('${esc(id)}','assign',{technician:$('tech').value})">Assign work order</button></div>`:r.status==='Assigned'?`<div class="actions"><button class="btn primary" onclick="action('${esc(id)}','start')">▶ Start job clock</button></div>`:r.status==='In progress'?`<form id="completeForm"><p>Active timer: <strong id="jobClock">${duration(sec)}</strong></p><div class="field"><label>Repair completion notes *</label><textarea id="completionNote" required minlength="3" placeholder="Describe repairs undertaken"></textarea></div><div class="field"><label>After-repair photo (optional)</label><input type="file" id="afterPhoto" accept="image/jpeg,image/png,image/webp"></div><button type="submit" class="btn primary">■ Stop clock & request verification</button></form>`:r.status==='Awaiting verification'?`<form id="verifyForm"><p class="sub">Recorded job time: <strong>${duration(sec)}</strong></p><div class="field"><label>Supervisor verification note *</label><textarea id="verifyNote" required minlength="3" placeholder="Explain why work is accepted"></textarea></div><button class="btn primary" type="submit">✓ Verify & close work order</button></form>`:`<div class="note">✓ Verified and resolved on ${formatDate(r.verified_at)}. This job is included in verified service-delivery metrics.</div>`;
+$('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-label="Work order details"><div class="modaltop"><div><div class="eyebrow">WORK ORDER · ${esc(r.id)}</div><h2>${esc(r.title)}</h2></div><button class="close" onclick="closeModal()">✕</button></div><p class="sub">${esc(r.description)}</p><div style="margin:12px 0">${tag(r.priority)} ${tag(r.status)} ${r.duplicate_of?tag('Potential duplicate'):''}</div><div class="detail-grid"><div class="detailbox"><span>Location</span><strong>${esc(r.location)}</strong></div><div class="detailbox"><span>Service category</span><strong>${esc(r.category)}</strong></div><div class="detailbox"><span>Assigned team</span><strong>${esc(r.assigned_to||'Not yet assigned')}</strong></div><div class="detailbox"><span>Work time logged</span><strong>${duration(sec)}</strong></div></div>${isCitizenGPS(r)?`<div class="note" style="margin-bottom:11px"><strong>📍 Reported device GPS:</strong> ${Number(r.sensor_details.gps.lat).toFixed(6)}, ${Number(r.sensor_details.gps.lng).toFixed(6)} · GPS snapshot saved with this incident (no tracking after submission).</div>`:''}<div class="note"><strong>Triage explanation:</strong> ${esc(r.reason)}${r.duplicate_of?' Potential duplicate: '+esc(r.duplicate_of):''}</div>${r.before_photo?`<h3>Report photo</h3><img class="photo" alt="Submitted report" src="${r.before_photo}">`:''}${r.after_photo?`<h3>Completion photo</h3><img class="photo" alt="Submitted completion evidence" src="${r.after_photo}">`:''}${r.status==='Awaiting verification'&&r.verification_note?`<p class="sub">Technician notes: ${esc(r.verification_note)}</p>`:''}<div class="line"></div><h3>Next action</h3>${control}<div class="line"></div><h3>Activity history</h3><div class="timeline">${history.map(h=>`<div class="hist"><b>${esc(h.action)} · ${esc(h.actor)}</b><span>${formatDate(h.created_at)}</span><div>${esc(h.details)}</div></div>`).join('')}</div></div></div>`;
+if(r.status==='In progress'){jobTimer=setInterval(()=>{let c=$('jobClock');if(c) c.textContent=duration(r.accumulated_seconds+Math.max(0,Math.floor((Date.now()-new Date(r.started_at).getTime())/1000)))},1000);let f=$('completeForm');f.addEventListener('submit',async ev=>{ev.preventDefault();try{let p=await getPhoto($('afterPhoto').files[0]);await action(id,'complete',{note:$('completionNote').value.trim(),after_photo:p})}catch(e){toast(e.message)}})}if(r.status==='Awaiting verification')$('verifyForm').addEventListener('submit',async ev=>{ev.preventDefault();await action(id,'verify',{note:$('verifyNote').value.trim()})});
+}
+function closeModal(){activeTicket=null;clearInterval(jobTimer);$('modalRoot').innerHTML=''}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
+async function init(){if(!offline){try{await req('/api/health')}catch{toast('Backend unavailable. Reconnect to the FastAPI server and refresh.');$('mode').textContent='Backend unavailable';return;}}$('mode').textContent=offline?'Offline browser demo':'FastAPI + SQLite connected';try{await refresh()}catch(e){toast('Unable to load server records; refresh after reconnecting.');$('mode').textContent='Backend unavailable';return}if(!data.length)toast('Start by adding a citizen report or loading sample tickets.');pollWater();}
+// SMARTCITY_LIVE_REPORTS_V1: update only data-driven views, never erase an open form.
+let reportPollingInProgress = false;
+async function pollLiveReports() {
+  if (offline || reportPollingInProgress || document.hidden) return;
+  reportPollingInProgress = true;
+  try {
+    const reports = await req('/api/reports?ts=' + Date.now(), {cache: 'no-store'});
+    if (!Array.isArray(reports)) throw new Error('Unexpected report API response');
+    const oldIds = new Set(data.map(r => r.id));
+    const newReports = reports.filter(r => !oldIds.has(r.id));
+    const fingerprint = r => JSON.stringify(r.map(t => [t.id,t.status,t.assigned_to,t.priority,t.accumulated_seconds]));
+    if (fingerprint(reports) !== fingerprint(data)) {
+      data = reports;
+      // Do not refresh Citizen Reporting or IoT views: that would clear form inputs.
+      // The work-order details modal is separate and stays open while the list updates.
+      if (currentView === 'overview' || currentView === 'requests' || currentView === 'business') render();
+      if (newReports.length && currentView === 'map') {
+        newReports.filter(r=>isSimReport(r)||isCitizenGPS(r)).forEach(r => bloemMarkerNewIds.add(r.id));
+        setTimeout(() => { newReports.forEach(r => bloemMarkerNewIds.delete(r.id)); if(currentView==='map') updateBloemMap(); }, 12000);
+      }
+      if (currentView === 'map') updateBloemMap();
+      const espAlert = newReports.find(r => String(r.source || '').toLowerCase().includes('esp32')||isCitizenGPS(r));
+      if (espAlert) toast('New incident: ' + espAlert.title);
+    }
+  } catch (error) {
+    console.warn('Live work-order update failed:', error);
+  } finally {
+    reportPollingInProgress = false;
+  }
+}
+setInterval(pollLiveReports, 2000);
+
+// SMARTCITY_BLOEM_MAP_V1: only DEMO reports; pins are approximate illustrative locations.
+const BLOEM_CENTRE = {lat:-29.118, lng:26.208};
+const BLOEM_POINTS = [
+  {keys:['fort road','fort rd','underpass','subway','demo stormwater','stormwater channel'], label:'Fort Road area',lat:-29.1105,lng:26.2300},
+  {keys:['heidedal'],label:'Heidedal',lat:-29.1353,lng:26.2465},
+  {keys:['universitas'],label:'Universitas',lat:-29.0960,lng:26.1700},
+  {keys:['willows'],label:'Willows',lat:-29.1206,lng:26.2058},
+  {keys:['bloemfontein cbd','bloem cbd','city centre','central bloemfontein','bloemfontein'],label:'Bloemfontein CBD',lat:-29.1183,lng:26.2299}
+];
+let bloemZoom=12, bloemMarkerNewIds=new Set(), bloemMapWasOpened=false;
+function isSimReport(r){
+  const source=String(r.source||'').toLowerCase(),s=r.sensor_details||{};
+  return source.includes('simulat')||source.includes('model demo')||s.simulated===true||s.demo_environment===true;
+}
+function getBloemPoint(r){
+  if(isCitizenGPS(r)){const g=r.sensor_details.gps;return {label:'Citizen GPS · '+String(r.location||'Reported site').slice(0,65),lat:g.lat,lng:g.lng,actual:true};}
+  let loc=String(r.location||'').toLowerCase();
+  for(const point of BLOEM_POINTS){if(point.keys.some(k=>loc.includes(k)))return point;}
+  // Generic tabletop/device labels are assigned EXPLICIT DEMO areas by type, not geolocation.
+  const ty=String(r.sensor_details?.type||'').toLowerCase();
+  if(ty==='drain_risk'||r.category==='Stormwater')return BLOEM_POINTS[0];
+  if(ty==='streetlight_fault'||r.category==='Electricity')return BLOEM_POINTS[2];
+  if(ty==='water_leak'||r.category==='Water')return BLOEM_POINTS[3];
+  return null; // Never invent a map location for an unmatched incident.
+}
+function bloemMapped(){return data.filter(r=>isSimReport(r)||isCitizenGPS(r)).map(r=>({...r,_point:getBloemPoint(r)})).filter(r=>r._point);}
+function mapView(){
+  return `<div class="heading"><div><h2>Live Bloemfontein Infrastructure Map</h2><p>ESP32 simulations and consented citizen GPS reports appear every 2 seconds. Select a pin to open the maintenance ticket.</p></div><button class="btn small" onclick="view('requests')">Work orders →</button></div>
+    <div class="note warning" style="margin-bottom:16px"><strong>HACKATHON DEMO — NOT AN EMERGENCY SERVICE.</strong> ESP32 faults use fictional locations. Citizen GPS positions are shared from the resident’s device with permission and are stored only when a report is submitted. No real technicians are dispatched.</div>
+    <div class="bloem-map-shell"><div class="bloem-map-panel"><div class="bloem-map-bar"><div><h3>Bloemfontein · Free State</h3><p id="bloemMapState">Connecting to report feed…</p></div><span class="pill">● LIVE · 2s refresh</span></div>
+    <div id="bloemMapCanvas" class="bloem-map-viewport" role="region" aria-label="Live simulated infrastructure incidents in Bloemfontein">
+      <div id="bloemMapTiles" class="bloem-map-tiles"></div><div class="bloem-map-watermark">BLOEMFONTEIN</div><div id="bloemFallbackLabels" class="bloem-map-neighborhoods"></div><div id="bloemMapPins" class="bloem-map-markers"></div>
+      <div class="bloem-map-offline">Street map unavailable on this connection. The schematic map still displays simulated incident locations.</div>
+      <div class="bloem-map-controls"><button type="button" onclick="changeBloemZoom(1)" title="Zoom in">+</button><button type="button" onclick="changeBloemZoom(-1)" title="Zoom out">−</button></div>
+      <div class="bloem-map-legend"><i class="dot" style="background:#ff7d8b"></i>Drainage <i class="dot" style="background:#65aaff"></i>Water <i class="dot" style="background:#ffc777"></i>Electricity</div>
+      <div class="bloem-map-attribution">Basemap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+    </div><p class="tiny" style="margin:12px 6px 2px">ESP32 pins show fictional demo locations; citizen GPS markers show the phone location captured with permission. Multiple sensor alerts at one point are grouped.</p></div>
+    <div class="bloem-map-side"><div class="bloem-map-stats"><div class="bloem-map-stat"><strong id="bloemIncidentCount">0</strong><span>Mapped incident reports</span></div><div class="bloem-map-stat"><strong id="bloemOpenCount">0</strong><span>Still open</span></div></div>
+    <div class="panel"><h3 style="margin-top:0">Incoming simulated alerts</h3><div id="bloemFeed" class="bloem-feed"><p class="sub">Press your ESP32 button to create the first alert.</p></div></div></div></div>`;
+}
+function worldPixel(lat,lng,z){
+  const sin=Math.sin(lat*Math.PI/180),n=256*Math.pow(2,z);
+  return {x:(lng+180)/360*n,y:(.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*n};
+}
+function bloemPosition(lat,lng){
+  const box=$('bloemMapCanvas'); if(!box)return {x:0,y:0};
+  const c=worldPixel(BLOEM_CENTRE.lat,BLOEM_CENTRE.lng,bloemZoom),p=worldPixel(lat,lng,bloemZoom);
+  return {x:box.clientWidth/2+p.x-c.x,y:box.clientHeight/2+p.y-c.y};
+}
+function paintBloemTiles(){
+  const box=$('bloemMapCanvas'),surface=$('bloemMapTiles');if(!box||!surface)return;
+  const w=box.clientWidth,h=box.clientHeight,c=worldPixel(BLOEM_CENTRE.lat,BLOEM_CENTRE.lng,bloemZoom);
+  const topX=c.x-w/2,topY=c.y-h/2;
+  const startX=Math.floor(topX/256),startY=Math.floor(topY/256),endX=Math.floor((topX+w)/256),endY=Math.floor((topY+h)/256);
+  let success=0; surface.replaceChildren();box.classList.remove('basemap-unavailable');
+  const total=Math.max(0,(endX-startX+1)*(endY-startY+1));
+  for(let tx=startX;tx<=endX;tx++){for(let ty=startY;ty<=endY;ty++){
+    if(tx<0||ty<0||tx>=2**bloemZoom||ty>=2**bloemZoom)continue;
+    const image=document.createElement('img'); image.alt=''; image.loading='eager';
+    image.style.left=Math.round(tx*256-topX)+'px';image.style.top=Math.round(ty*256-topY)+'px';
+    image.onload=()=>{success++;box.classList.remove('basemap-unavailable');};
+    image.onerror=()=>{if(!success)box.classList.add('basemap-unavailable');};
+    image.src=`https://tile.openstreetmap.org/${bloemZoom}/${tx}/${ty}.png`;
+    surface.appendChild(image);
+  }}
+  // Local-only Wi-Fi: continue to show schematic map and pins if tiles cannot load.
+  setTimeout(()=>{if($('bloemMapCanvas')===box&&!success)box.classList.add('basemap-unavailable');},4500);
+}
+function updateBloemMap(){
+  const pins=$('bloemMapPins'),feed=$('bloemFeed');if(!pins||!feed)return;
+  const mapped=bloemMapped();
+  $('bloemIncidentCount').textContent=mapped.length;
+  $('bloemOpenCount').textContent=mapped.filter(r=>r.status!=='Resolved').length;
+  $('bloemMapState').textContent=(offline?'Offline browser demo':'Connected to Raspberry Pi')+' · '+mapped.length+' mapped incidents · last sync '+new Date().toLocaleTimeString('en-ZA');
+  const neighborhoods=$('bloemFallbackLabels');
+  if(neighborhoods){
+    neighborhoods.replaceChildren();
+    for(const point of BLOEM_POINTS){
+      const pos=bloemPosition(point.lat,point.lng);
+      const word=document.createElement('span');word.className='bloem-neighborhood';
+      word.style.left=Math.round(pos.x)+'px';word.style.top=Math.round(pos.y+27)+'px';
+      word.textContent=point.label;neighborhoods.appendChild(word);
+    }
+  }
+  const groups=new Map();
+  mapped.forEach(r=>{const k=r._point.actual?r.id:r._point.label;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
+  pins.replaceChildren();
+  for(const rows of groups.values()){
+    const r=rows[0],p=bloemPosition(r._point.lat,r._point.lng),box=$('bloemMapCanvas');
+    if(p.x<14||p.y<14||p.x>box.clientWidth-14||p.y>box.clientHeight-14)continue;
+    const marker=document.createElement('button');marker.type='button';
+    marker.className='bloem-pin'+(rows.some(x=>bloemMarkerNewIds.has(x.id))?' is-new':'');
+    marker.dataset.category=r.category==='Electricity'?'Electricity':r.category==='Water'?'Water':r.category==='Stormwater'?'Stormwater':'General';
+    marker.style.left=Math.round(p.x)+'px';marker.style.top=Math.round(p.y)+'px';
+    marker.title=r._point.actual?`Citizen-shared GPS incident: ${r._point.label}. Open work order.`:`${rows.length} simulated report(s): ${r._point.label}. Open newest work order.`;
+    marker.setAttribute('aria-label',marker.title);
+    const label=document.createElement('span');label.textContent=String(rows.length);marker.appendChild(label);
+    marker.onclick=()=>detail(r.id);pins.appendChild(marker);
+  }
+  feed.innerHTML=mapped.length?mapped.slice(0,12).map(r=>`<div class="bloem-feed-entry"><span class="bloem-sim-label">${r._point.actual?'CITIZEN GPS · DEMO':'SIMULATED'} · ${esc(r.category)}</span><strong>${esc(r.title)}</strong><div class="smallline">${esc(r._point.label)} · ${esc(r.id)}<br>${esc(r.status)} · ${esc(formatDate(r.created_at))}</div><button type="button" class="btn small" onclick="detail('${esc(r.id)}')">Open work order →</button></div>`).join(''):
+    '<div class="empty">No simulated incidents yet. Trigger the ESP32 button to see a pin appear here.</div>';
+}
+function mountBloemMap(){
+  if(!$('bloemMapCanvas'))return;
+  bloemMapWasOpened=true;paintBloemTiles();updateBloemMap();
+}
+function changeBloemZoom(n){bloemZoom=Math.max(11,Math.min(14,bloemZoom+n));paintBloemTiles();updateBloemMap();}
+window.addEventListener('resize',()=>{if(currentView==='map'&&$('bloemMapCanvas')){paintBloemTiles();updateBloemMap();}});
+
+
+
+// SMARTCITY_CITIZEN_GPS_V2 — device GPS opt-in, no click/tap-to-pin.
+let citizenPin = null;
+let citizenGPSWatcher = null;
+let citizenGPSCancelled = false;
+function citizenGPSSupportMessage(){
+  if(!window.isSecureContext) return 'GPS request unavailable: your connection is HTTP. Access SmartCity AI over trusted HTTPS (or localhost) to allow device GPS. You may enter a street/landmark instead.';
+  if(!navigator.geolocation) return 'GPS is not available on this device/browser. Enter a street or landmark instead.';
+  return 'SmartCity AI can request your current position. Your browser will ask for permission.';
+}
+function stopCitizenGPS(silent=false){
+  if(citizenGPSWatcher!==null && navigator.geolocation){
+    navigator.geolocation.clearWatch(citizenGPSWatcher);
+    citizenGPSWatcher=null;
+  }
+  if(!silent && $('citizenGpsState')) $('citizenGpsState').textContent='Location updates stopped.';
+}
+function clearCitizenPin(){
+  citizenGPSCancelled=true;
+  stopCitizenGPS(true);
+  citizenPin=null;
+  const box=$('citizenGpsCoords');if(box){box.hidden=true;box.textContent='';}
+  if($('citizenGpsState'))$('citizenGpsState').textContent='GPS sharing declined. You can enter a street or landmark or tap Request / retry live GPS.';
+}
+function startCitizenGPS(){
+  stopCitizenGPS(true);
+  citizenPin=null;
+  citizenGPSCancelled=false;
+  const box=$('citizenGpsCoords');if(box)box.hidden=true;
+  const state=$('citizenGpsState');
+  if(!window.isSecureContext||!navigator.geolocation){
+    if(state)state.textContent=citizenGPSSupportMessage();
+    return;
+  }
+  if(state)state.textContent='Requesting permission to use your current GPS location…';
+  citizenGPSWatcher=navigator.geolocation.watchPosition(
+    position=>{
+      if(currentView!=='citizen'||!$('reportForm')||citizenGPSCancelled){stopCitizenGPS(true);return;}
+      const {latitude,longitude,accuracy}=position.coords;
+      if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)return;
+      citizenPin={lat:Math.round(latitude*1e6)/1e6,lng:Math.round(longitude*1e6)/1e6,accuracy:Number.isFinite(accuracy)?accuracy:null,source:'gps'};
+      if($('citizenGpsState'))$('citizenGpsState').textContent='✓ Live device location received. It will be attached only when you submit the report.';
+      const coords=$('citizenGpsCoords');
+      if(coords){coords.hidden=false;coords.textContent=`Current GPS: ${citizenPin.lat.toFixed(6)}, ${citizenPin.lng.toFixed(6)}`+(citizenPin.accuracy===null?'':` · accuracy ~${Math.round(citizenPin.accuracy)} m`);}
+    },
+    error=>{
+      if(citizenGPSCancelled)return;
+      const messages={1:'Location permission denied. Enter a street/landmark or change your browser permission.',2:'Phone cannot determine its position. Check device Location Services and try again.',3:'GPS timed out. Move to an area with signal and tap Request / retry live GPS.'};
+      if($('citizenGpsState'))$('citizenGpsState').textContent=messages[error.code]||('GPS error: '+error.message);
+      stopCitizenGPS(true);
+    },
+    {enableHighAccuracy:true,maximumAge:5000,timeout:20000}
+  );
+}
+function mountCitizenGPS(){
+  const state=$('citizenGpsState');if(!state)return;
+  if(!window.isSecureContext||!navigator.geolocation){state.textContent=citizenGPSSupportMessage();return;}
+  // This is called as the citizen opens the form. The browser decides whether to prompt.
+  startCitizenGPS();
+}
+function isCitizenGPS(r){const g=r.sensor_details?.gps;
+  return r.source==='Citizen'&&g&&Number.isFinite(g.lat)&&Number.isFinite(g.lng)&&Math.abs(g.lat)<=90&&Math.abs(g.lng)<=180;
+}
+
+init();
+</script></body></html>

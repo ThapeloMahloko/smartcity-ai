@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c192b">
+<title>Citizen Portal · SmartCity AI</title>
+<style>
+:root{--bg:#081322;--panel:#102138;--line:#263a52;--txt:#e9f1fc;--sub:#a9bbd0;--aqua:#44e2c6;--gold:#ffc777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#163953 0,transparent 45%),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;min-height:100vh}a{color:var(--aqua)}.wrap{max-width:920px;margin:auto;padding:24px 20px 70px}.top{display:flex;align-items:center;gap:13px;padding:8px 0 22px;border-bottom:1px solid var(--line)}.logo{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:linear-gradient(135deg,#2ccebb,#428cea);color:#061827;font-size:27px;font-weight:900}.brand{font-weight:850;font-size:18px}.brand small{display:block;margin-top:3px;font-size:11px;letter-spacing:1px;color:var(--sub)}.pill{margin-left:auto;border:1px solid #396475;border-radius:30px;color:#bde7e3;padding:8px 12px;font-size:11px;font-weight:800;white-space:nowrap}.hero{padding:36px 0 18px;max-width:740px}.eyebrow{font-size:11px;color:var(--aqua);font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.13;margin:11px 0}.hero p,.sub{color:var(--sub);line-height:1.65}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(255px,.9fr);align-items:start;gap:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 16px 35px #0002}.card h2{font-size:20px;margin:0 0 8px}.field{margin-top:17px}.field label{font-size:13px;font-weight:800;color:#d7e8f5;display:block;margin:0 0 7px}input,textarea{font:inherit;display:block;background:#0b1d2e;border:1px solid #37536d;color:white;border-radius:10px;padding:12px 13px;width:100%;outline:0}textarea{min-height:106px;resize:vertical}input:focus,textarea:focus{border-color:var(--aqua)}input[type=file]{font-size:12px;max-width:100%}.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px 15px;border:1px solid #385774;background:#1c3248;color:white;font:inherit;font-weight:780}.btn.primary{border:0;background:linear-gradient(110deg,#50e0c7,#61aeea);color:#092334}.btn:disabled{opacity:.5;cursor:progress}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gps{background:#14353e;border:1px solid #397a74;border-radius:12px;padding:16px;margin-top:20px}.gps h3{margin:0 0 7px;font-size:15px}.gps p{color:#c3dde2;line-height:1.55;font-size:12px;margin:8px 0}.gps .row{margin:13px 0}.coord{font-family:ui-monospace,monospace;background:#0d2934;border-radius:8px;padding:9px 10px;color:#b7ffec;font-size:12px;overflow-wrap:anywhere}.tiny{font-size:12px;color:var(--sub);line-height:1.55}.notice{border-radius:11px;border-left:3px solid var(--gold);background:#3b3027;padding:13px;margin-top:17px;line-height:1.5;color:#f5e5ca;font-size:12px}.steps{display:grid;gap:11px;margin-top:18px}.step{display:flex;gap:11px;align-items:start;border-bottom:1px solid #263c4f;padding:0 0 12px}.num{display:grid;place-items:center;flex:none;background:#1c4c59;width:28px;height:28px;border-radius:8px;color:var(--aqua);font-weight:850}.step p{color:var(--sub);font-size:12px;line-height:1.45;margin:5px 0 0}.step strong{font-size:13px}.line{height:1px;background:var(--line);margin:24px 0}.response{display:none;padding:17px;border:1px solid #478a75;border-radius:12px;background:#143c38;margin:18px 0}.response strong{display:block;margin:0 0 7px;color:#baffde}.response p{margin:6px 0;color:#d1f2e7}.response code{font-size:18px;font-weight:800;word-break:break-all}.message{font-size:12px;margin:13px 0 0;min-height:18px;color:#d6e9f7}.message.error{color:#ffb6bc}.foot{font-size:11px;color:#8ca4bc;line-height:1.6;margin-top:27px}@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:15px 13px 65px}.card{padding:19px}.pill{font-size:10px;padding:7px}.hero{padding:24px 0 15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="logo">S</div><div class="brand">SmartCity <span style="color:var(--aqua)">AI</span><small>CITIZEN REPORTING PORTAL</small></div><span class="pill">COMMUNITY · DEMO</span></header>
+ <section class="hero"><div class="eyebrow">REPORT IT · TRACK IT · GET IT VERIFIED</div><h1>See a problem in your community?</h1><p>Report a broken streetlight, water leak, blocked drain or damaged road. Your report goes directly into the maintenance work-order system, where it can be assigned, repaired and verified.</p></section>
+ <div class="layout">
+  <main class="card"><h2>Report an infrastructure problem</h2><p class="sub" style="margin-top:0">Share the problem and its location. No account is needed for this hackathon demonstration.</p>
+   <form id="reportForm">
+    <div class="field"><label for="title">What's wrong? *</label><input id="title" name="title" required minlength="3" maxlength="150" placeholder="e.g. Streetlight not working near the school"></div>
+    <div class="field"><label for="description">Describe the problem *</label><textarea id="description" name="description" required minlength="3" maxlength="1500" placeholder="What happened, and is anyone in immediate danger?"></textarea></div>
+    <div class="gps"><h3>📍 Share your current location</h3><p>Your phone can share its GPS location with your permission. Location is attached to the report only when you submit. No ongoing tracking after submission.</p><div class="row"><button type="button" class="btn primary" id="gpsBtn">◎ Share my live location</button><button type="button" class="btn" id="noGpsBtn">Don't share</button></div><p id="gpsStatus" role="status" aria-live="polite">Location not shared.</p><div id="gpsCoords" class="coord" hidden></div><p class="tiny">GPS requires HTTPS on a phone. If unavailable, enter a street or landmark below. We do not ask you to place a pin manually.</p></div>
+    <div class="field"><label for="location">Street, neighbourhood or landmark (required if no GPS)</label><input id="location" name="location" maxlength="200" placeholder="e.g. Fort Road underpass, Bloemfontein"></div>
+    <div class="field"><label for="photo">Photo (optional)</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><p class="tiny">Images are compressed in your browser before submission. Avoid including people or personal documents.</p></div>
+    <button class="btn primary" id="submitBtn" type="submit" style="width:100%;margin-top:10px">Submit community report →</button><div class="message" id="reportMessage" role="status" aria-live="polite"></div>
+   </form>
+   <section id="success" class="response" aria-live="polite"><strong>✓ Report received</strong><p>Reference number:</p><code id="ticketId"></code><p>Keep this number to check your report's progress.</p><button type="button" class="btn" id="copyBtn">Copy reference number</button></section>
+  </main>
+  <aside class="card"><h2>What happens next?</h2><div class="steps"><div class="step"><div class="num">1</div><div><strong>Report submitted</strong><p>We record the description and consented location.</p></div></div><div class="step"><div class="num">2</div><div><strong>Maintenance team assigned</strong><p>A supervisor reviews the ticket and allocates a team.</p></div></div><div class="step"><div class="num">3</div><div><strong>Work completed</strong><p>Technicians record the maintenance work undertaken.</p></div></div><div class="step"><div class="num">4</div><div><strong>Repair verified</strong><p>The supervisor confirms the repair before closing the ticket.</p></div></div></div>
+   <div class="line"></div><h2>Check your report</h2><p class="tiny">Enter the reference from your submitted report. Status refreshes when you tap Check.</p><form id="statusForm"><div class="field"><label for="lookupId">Report reference</label><input id="lookupId" maxlength="30" required placeholder="SC-XXXXXXX" autocomplete="off"></div><button class="btn" type="submit" style="width:100%">Check progress</button></form><p class="message" id="statusMessage" role="status" aria-live="polite"></p><div class="notice"><strong>Hackathon prototype only.</strong> This is not an official municipal service or an emergency reporting channel. No real repair team is dispatched.</div>
+  </aside>
+ </div>
+ <footer class="foot">SmartCity AI · Sigma Infinity Technologies · Demo uses real sensor inputs for a tabletop model and simulated municipal scenarios. Location sharing is optional and requires permission. This page provides no municipal emergency response.</footer>
+</div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+let latestGPS = null, gpsWatchId = null, lastTicketId = '';
+function gpsStop() { if (gpsWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
+function gpsClear() {gpsStop(); latestGPS=null; byId('gpsCoords').hidden=true; byId('gpsCoords').textContent=''; byId('gpsStatus').textContent='Location not shared. Please enter a street or landmark.';}
+function gpsStart(){
+ gpsStop();latestGPS=null;byId('gpsCoords').hidden=true;
+ if(!window.isSecureContext || !navigator.geolocation) {byId('gpsStatus').textContent='Phone GPS permission requires a secure HTTPS page. Enter the fault location below.';return;}
+ byId('gpsStatus').textContent='Requesting permission and determining your position…';
+ gpsWatchId=navigator.geolocation.watchPosition(p=>{
+  const {latitude,longitude,accuracy}=p.coords;
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude))return;
+  latestGPS={latitude:Math.round(latitude*1e6)/1e6,longitude:Math.round(longitude*1e6)/1e6,accuracy_m:Number.isFinite(accuracy)?accuracy:null};
+  byId('gpsStatus').textContent='✓ Device location ready. It will only be sent if you submit the report.';
+  byId('gpsCoords').hidden=false;
+  byId('gpsCoords').textContent=`GPS: ${latestGPS.latitude.toFixed(6)}, ${latestGPS.longitude.toFixed(6)}`+(latestGPS.accuracy_m===null?'':` · ±${Math.round(latestGPS.accuracy_m)} m`);
+ },e=>{const messages={1:'Permission denied. Please enter a location or change your browser permission.',2:'Your device could not determine its location. Enter a landmark or retry.',3:'GPS timed out. Move near a window, or enter a landmark.'};byId('gpsStatus').textContent=messages[e.code]||'GPS unavailable. Please enter a location.';gpsStop();}, {enableHighAccuracy:true,timeout:15000,maximumAge:5000});
+}
+async function imageData(file){
+ if(!file)return null;if(file.size>5_000_000)throw Error('Choose a photo smaller than 5 MB.');
+ return await new Promise((resolve,reject)=>{const reader=new FileReader(),img=new Image();reader.onerror=()=>reject(Error('Could not read photo.'));reader.onload=()=>{img.onerror=()=>reject(Error('Invalid photo.'));img.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,850/img.width);canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.62));};img.src=reader.result;};reader.readAsDataURL(file);});
+}
+async function request(url, options={}){const response=await fetch(url,{cache:'no-store',headers:{'Content-Type':'application/json'},...options});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'Network request failed');return data;}
+byId('gpsBtn').addEventListener('click',gpsStart);
+byId('noGpsBtn').addEventListener('click',gpsClear);
+byId('reportForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();const form=ev.target,btn=byId('submitBtn'),msg=byId('reportMessage');msg.classList.remove('error');msg.textContent='Submitting your report…';btn.disabled=true;
+ try{
+  const title=form.elements.title.value.trim(),description=form.elements.description.value.trim(),landmark=form.elements.location.value.trim();
+  const gps=latestGPS?{...latestGPS}:null;
+  const location=landmark||(gps?`GPS location: ${gps.latitude.toFixed(6)}, ${gps.longitude.toFixed(6)}`:'');
+  if(!location)throw Error('Please share your GPS or enter a street or landmark.');
+  const payload={title,description,location};if(gps){payload.latitude=gps.latitude;payload.longitude=gps.longitude;if(gps.accuracy_m!==null)payload.accuracy_m=gps.accuracy_m;}
+  payload.before_photo=await imageData(form.elements.photo.files[0]);
+  const result=await request('/api/citizen/reports',{method:'POST',body:JSON.stringify(payload)});
+  lastTicketId=result.id;byId('ticketId').textContent=result.id;byId('lookupId').value=result.id;byId('success').style.display='block';
+  msg.textContent='Report saved. Check the progress using your reference number.';form.reset();gpsStop();latestGPS=null;byId('gpsCoords').hidden=true;byId('gpsStatus').textContent='Location sharing stopped after submission.';
+  byId('success').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(error){msg.classList.add('error');msg.textContent='Report not submitted: '+error.message;}finally{btn.disabled=false;}
+});
+byId('statusForm').addEventListener('submit',async e=>{e.preventDefault();const msg=byId('statusMessage');msg.classList.remove('error');msg.textContent='Checking…';const id=byId('lookupId').value.trim().toUpperCase();try{const r=await request('/api/citizen/status/'+encodeURIComponent(id));msg.textContent=`${r.id}: ${r.status} · ${r.category} · created ${new Date(r.created_at).toLocaleString('en-ZA')}`;}catch(error){msg.classList.add('error');msg.textContent='Could not find that report. Check the reference number.';}});
+byId('copyBtn').addEventListener('click',()=>{if(lastTicketId&&navigator.clipboard?.writeText)navigator.clipboard.writeText(lastTicketId).catch(()=>{});});
+window.addEventListener('pagehide',gpsStop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)gpsStop();});
+</script>
+</body></html>
