@@ -1,7 +1,7 @@
 # SmartCity AI — municipal incident management & IoT
 **October 2026 CUT / MICT SETA Hackathon · Sigma Infinity Technologies**
 
-A restored portfolio proof of concept that connects citizen reports and embedded-device events to maintenance work orders. It was assembled from the original hackathon backups, including the Raspberry Pi gateway, live dashboard, GPS and split-portal updates. The recovered team pitch credits Thapelo Mahloko, Stephen Makhobalo and Motsumi Tholoana.
+A portfolio proof of concept that connects citizen reports and embedded-device events to maintenance work orders. It was assembled from the original hackathon backups, including the Raspberry Pi gateway, live dashboard, GPS and split-portal updates. The recovered team pitch credits Thapelo Mahloko, Stephen Makhobalo and Motsumi Tholoana.
 
 > Demonstration only: no live municipal systems, real municipal incidents or industrial equipment control. "AI" refers to the original project name; the current triage uses explainable keyword rules, not a trained AI model.
 
